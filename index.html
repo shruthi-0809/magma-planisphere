@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Magma Planisphere</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="menuCanvas" aria-hidden="true"></canvas>
+    <main id="menuScreen" class="screen active">
+      <div class="menu-vignette"></div>
+      <section class="title-block">
+        <p class="eyebrow">A volcanic constellation adventure</p>
+        <h1>MAGMA<br><span>PLANISPHERE</span></h1>
+        <p class="subtitle">Rotate the Stars. Awaken the Sky.</p>
+        <button class="start-now" data-action="play">START NOW <b>✦</b></button>
+      </section>
+      <nav class="menu-buttons" aria-label="Main menu">
+        <button data-action="play"><i>▶</i> PLAY GAME</button>
+        <button data-action="levels"><i>◆</i> LEVEL SELECT</button>
+        <button data-action="help"><i>?</i> HOW TO PLAY</button>
+        <button data-action="settings"><i>⚙</i> SETTINGS</button>
+        <button data-action="about"><i>i</i> ABOUT</button>
+      </nav>
+    </main>
+
+    <section id="levelsScreen" class="screen panel-screen">
+      <div class="panel">
+        <h2>CHOOSE A CHAMBER</h2>
+        <div class="level-grid">
+          <button class="level-card" data-level="1"><span>Ⅰ</span><b>THE FORGOTTEN CAVERN</b><small>Easy · Tutorial</small></button>
+          <button class="level-card" data-level="2"><span>Ⅱ</span><b>THE ERUPTING ABYSS</b><small>Medium · Challenging</small></button>
+        </div>
+        <button class="back" data-action="menu">← MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="helpScreen" class="screen panel-screen">
+      <div class="panel help-panel">
+        <h2>HOW TO PLAY</h2>
+        <div class="help-grid">
+          <article><b>01 · Objective</b><p>Align every star-wheel with its glowing constellation, activate the sky portal, and reach it.</p></article>
+          <article><b>02 · Move</b><p>Desktop: A/D or arrows move. W/Up/Space jump. Mobile: use the lower controls.</p></article>
+          <article><b>03 · Rotate Wheels</b><p>Stand near a wheel, press Q/E or use the rotation buttons. Click the left/right side of a wheel on canvas.</p></article>
+          <article><b>04 · Hazards</b><p>Avoid lava and vents. Orange vent warnings precede eruptions. Wind moves tokens and can make platforming harder.</p></article>
+          <article><b>05 · Tokens</b><p>Touch glowing energy motes for 100 points. Constellations award 250 points and levels award 500.</p></article>
+          <article><b>06 · Portal</b><p>When all constellations align, the right-side portal awakens. Enter it to complete the chamber.</p></article>
+        </div>
+        <button id="helpBack" class="back" data-action="menu">← MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen panel-screen">
+      <div class="panel settings-panel">
+        <h2>SETTINGS</h2>
+        <label class="toggle-row">Music <input id="musicToggle" type="checkbox" checked><span></span></label>
+        <label class="toggle-row">Sound Effects <input id="sfxToggle" type="checkbox" checked><span></span></label>
+        <label>Volume <input id="volumeRange" type="range" min="0" max="1" step=".05" value=".55"></label>
+        <label>Mobile Control Sensitivity <input id="sensitivityRange" type="range" min=".6" max="1.4" step=".1" value="1"></label>
+        <button id="settingsBack" class="back" data-action="menu">← MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="aboutScreen" class="screen panel-screen">
+      <div class="panel about-panel">
+        <h2>MAGMA PLANISPHERE</h2>
+        <p>A hand-crafted volcanic constellation adventure built for the browser. Rotate ancient star-wheels, brave the abyss, and awaken portals beneath the mountain.</p>
+        <p class="small">HTML5 Canvas · Web Audio · No external assets</p>
+        <button class="back" data-action="menu">← MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div id="hud">
+        <div><small>CHAMBER</small><strong id="levelName">I · CAVERN</strong></div>
+        <div><small>SCORE</small><strong id="score">0</strong></div>
+        <div><small>BEST</small><strong id="highScore">0</strong></div>
+        <div class="health"><small>VITALITY</small><span id="healthPips"></span></div>
+        <div><small>TOKENS</small><strong id="tokens">0</strong></div>
+        <div><small>STARS</small><strong id="stars">0/3</strong></div>
+        <div><small>TIME</small><strong id="timer">00:00</strong></div>
+        <button id="pauseBtn" aria-label="Pause">Ⅱ</button>
+      </div>
+      <div id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="tutorial" class="tutorial hidden">
+          <b id="tutorialTitle">ANCIENT STAR-WHEEL</b>
+          <p id="tutorialText"></p>
+          <button id="tutorialNext">CONTINUE</button>
+        </div>
+        <div id="toast" class="toast hidden"></div>
+        <div id="mobileControls">
+          <div class="move-controls">
+            <button data-control="left">◀</button>
+            <button data-control="right">▶</button>
+          </div>
+          <button class="jump" data-control="jump">JUMP</button>
+          <div class="wheel-controls">
+            <button data-control="rotLeft">↺</button>
+            <button data-control="rotRight">↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen overlay-screen">
+      <div class="pause-panel panel">
+        <h2>PAUSED</h2>
+        <button data-action="resume">RESUME</button>
+        <button data-action="restart">RESTART LEVEL</button>
+        <button data-action="pauseSettings">SETTINGS</button>
+        <button data-action="help">HOW TO PLAY</button>
+        <button data-action="menu">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen overlay-screen">
+      <div class="panel result-panel">
+        <p id="resultKicker">CHAMBER CLEARED</p>
+        <h2 id="resultTitle">THE ANCIENT SKY HAS AWAKENED!</h2>
+        <div class="result-stats">
+          <div><small>SCORE</small><b id="resultScore">0</b></div>
+          <div><small>TIME</small><b id="resultTime">00:00</b></div>
+          <div><small>TOKENS</small><b id="resultTokens">0</b></div>
+          <div><small>STARS</small><b id="resultStars">★★★</b></div>
+        </div>
+        <div class="result-actions">
+          <button id="nextLevel">NEXT LEVEL</button>
+          <button data-action="restart">RETRY</button>
+          <button data-action="menu">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
